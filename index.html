@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Blow the Candle</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #ffdde1, #ee9ca7);
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      color: #4a1c1c;
+    }
+    h1 {
+      font-size: 2.5rem;
+      margin-bottom: 15px;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+    }
+    #cake-container {
+      position: relative;
+      animation: float 3s ease-in-out infinite;
+    }
+    @keyframes float {
+      0% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+      100% { transform: translateY(0); }
+    }
+    .candle {
+      width: 22px;
+      height: 70px;
+      background: #fff8a6;
+      margin: 0 auto;
+      position: relative;
+      border-radius: 6px;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+    }
+    .flame {
+      width: 22px;
+      height: 30px;
+      background: radial-gradient(circle, yellow, orange, red);
+      border-radius: 50% 50% 50% 50%;
+      position: absolute;
+      top: -32px;
+      left: 0;
+      animation: flicker 0.2s infinite;
+      filter: drop-shadow(0 0 8px orange);
+    }
+    @keyframes flicker {
+      0% { transform: scale(1); opacity: 0.95; }
+      50% { transform: scale(1.1); opacity: 1; }
+      100% { transform: scale(0.9); opacity: 0.9; }
+    }
+    #cake {
+      width: 240px;
+      height: 140px;
+      background: #ffb6c1;
+      border-radius: 15px;
+      margin-top: 12px;
+      box-shadow: 0 6px 0 #e38aa3;
+      position: relative;
+    }
+    #cake::after {
+      content: '';
+      width: 100%;
+      height: 25px;
+      background: #fce4ec;
+      position: absolute;
+      top: 0;
+      left: 0;
+      border-radius: 15px 15px 0 0;
+    }
+    button {
+      margin-top: 30px;
+      padding: 12px 22px;
+      font-size: 1.1rem;
+      background: #b91c1c;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: 0.3s;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+    }
+    button:hover {
+      background: #7f1111;
+      transform: scale(1.05);
+    }
+    #message {
+      margin-top: 20px;
+      font-size: 1.5rem;
+      font-weight: bold;
+      color: #4a1c1c;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+      display: none;
+    }
+    audio { display: none; }
+  </style>
+</head>
+<body>
+  <h1>Blow the Candle, My Love 🎂✨</h1>
+  <div id="cake-container">
+    <div id="cake">
+      <!-- 7 Candles -->
+      <div class="candles-row">
+        <div class="candle"><div class="flame"></div></div>
+        <div class="candle"><div class="flame"></div></div>
+        <div class="candle"><div class="flame"></div></div>
+        <div class="candle"><div class="flame"></div></div>
+        <div class="candle"><div class="flame"></div></div>
+        <div class="candle"><div class="flame"></div></div>
+        <div class="candle"><div class="flame"></div></div>
+      </div>
+      <!-- Cherries -->
+      <div class="cherries">
+        <div class="cherry"></div>
+        <div class="cherry"></div>
+        <div class="cherry"></div>
+        <div class="cherry"></div>
+        <div class="cherry"></div>
+      </div>
+    </div>
+  </div>
+  <button onclick="showCard()"()">Blow Candle 💨</button onclick="blowCandle()">Blow Candle 💨</button>
+  <div id="message">Happy Birthday, Wabiii Xiel Chance!!! 😘❤️🫶</div>
+
+  <audio id="music" autoplay loop>
+    <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_7b2d0bbd04.mp3?filename=happy-birthday-112586.mp3" type="audio/mpeg">
+  </audio>
+
+  <script>
+    function blowCandle() {
+      const flame = document.getElementById('flame');
+      flame.style.display = 'none';
+      document.getElementById('message').style.display = 'block';
+    }
+  </script>
+  <script>
+    function blowCandle() {
+      document.querySelectorAll('.flame').forEach(f => f.style.display = 'none');
+      document.getElementById('message').style.display = 'block';
+      startConfetti();
+    }
+
+    function startConfetti() {
+      const confettiContainer = document.createElement('div');
+      confettiContainer.id = 'confetti-container';
+      document.body.appendChild(confettiContainer);
+
+      for (let i = 0; i < 120; i++) {
+        const confetti = document.createElement('div');
+        confetti.classList.add('confetti');
+        confetti.style.left = Math.random() * 100 + '%';
+        confetti.style.backgroundColor = `hsl(${Math.random()*360}, 80%, 60%)`;
+        confetti.style.animationDelay = Math.random() + 's';
+        confettiContainer.appendChild(confetti);
+      }
+    }
+  </script>
+
+  <style>
+    #confetti-container {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .confetti {
+      position: absolute;
+      width: 10px;
+      height: 14px;
+      opacity: 0.9;
+      animation: fall 2.5s linear infinite;
+    }
+    @keyframes fall {
+      0% { transform: translateY(-10vh) rotate(0deg); }
+      100% { transform: translateY(100vh) rotate(360deg); }
+    }
+  </style>
+  <div id="card" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.6); backdrop-filter:blur(6px); display:flex; justify-content:center; align-items:center; text-align:center;">
+    <div style="background:white; padding:30px; border-radius:20px; width:80%; max-width:350px; box-shadow:0 0 20px rgba(0,0,0,0.3);">
+      <h2 style="color:#b91c1c; font-size:1.8rem;">Happy Birthday, Wabiii Xiel Chance!!! 😘❤️🫶</h2>
+      <p style="margin-top:10px; font-size:1.1rem; color:#444;">Blow the candles to see your surprise 🎂💨</p>
+      <button onclick="blowCandle()" style="margin-top:20px; padding:10px 20px; border:none; background:#b91c1c; color:white; border-radius:10px; font-size:1rem;">Continue 🎉</button>
+    </div>
+  </div>
+
+  <script>
+    function showCard() {
+      document.getElementById('card').style.display = 'flex';
+    }
+  </script>
+</body>
+</html>
